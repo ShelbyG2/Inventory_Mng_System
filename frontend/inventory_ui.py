@@ -8,8 +8,8 @@ from datetime import datetime
 import os
 from datetime import timedelta
 
-API_BASE_URL = "https://inventory-backend-knf8.onrender.com"
-#API_BASE_URL = "http://127.0.0.1:8000"
+#API_BASE_URL = "https://inventory-backend-knf8.onrender.com"
+API_BASE_URL = "http://127.0.0.1:8000"
 
 # 1. API Helper with Token and Error Handling
 def api_call(endpoint, method='GET', data=None, files=None):
