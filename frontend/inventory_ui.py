@@ -7,11 +7,230 @@ from PIL import Image as PILImage
 from datetime import datetime
 import os
 from datetime import timedelta
+import extra_streamlit_components as stx
 
 #API_BASE_URL = "https://inventory-backend-knf8.onrender.com"
 API_BASE_URL = "http://127.0.0.1:8000"
 
+
+# ==== CUSTOM CSS ===
+def bimtech_custom_css():
+    """Apply modern, professional CSS styling"""
+    st.markdown("""
+    <style>
+    /* COLOR PALETTE */
+    :root {
+        --primary-color: #2563eb;
+        --primary-hover: #1d4ed8;
+        --success-color: #10b981;
+        --warning-color: #f59e0b;
+        --danger-color: #ef4444;
+        --bg-primary: #ffffff;
+        --bg-secondary: #f8fafc;
+        --text-primary: #0f172a;
+        --text-secondary: #64748b;
+        --border-color: #e2e8f0;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    }
+    
+    /* Global Styles */
+    .main {
+        background: var(--bg-secondary);
+    }
+
+    /* Card Component */
+    .modern-card {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-color);
+        margin-bottom: 16px;
+        transition: all 0.2s ease;
+    }
+
+    .modern-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-2px);
+    }
+
+    /* Metric Cards */
+    div[data-testid="metric-container"] {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: var(--shadow-md);
+        border: none;
+    }
+
+    div[data-testid="metric-container"] > div {
+        color: white !important;
+    }
+    
+    div[data-testid="metric-container"] label {
+        color: rgba(255, 255, 255, 0.9) !important;
+        font-weight: 600;
+    }
+
+    /* Buttons */
+    .stButton > button {
+        border-radius: 8px;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border: none;
+        transition: all 0.2s ease;
+        box-shadow: var(--shadow-sm);
+    }
+    
+    .stButton > button:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-md);
+    }
+    
+    .stButton > button[kind="primary"] {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+    }
+    
+    /* Forms - FIXED CSS */
+    .stTextInput > div > div > input,
+    .stSelectbox > div > div > div,
+    .stNumberInput > div > div > input,
+    .stTextArea > div > div > textarea {
+        border-radius: 8px;
+        border: 2px solid var(--border-color);
+        padding: 10px 12px;
+        transition: all 0.2s ease;
+    }
+    
+    .stTextInput > div > div > input:focus,
+    .stSelectbox > div > div > div:focus,
+    .stNumberInput > div > div > input:focus,
+    .stTextArea > div > div > textarea:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    
+    /* Tables */
+    .dataframe {
+        border: none !important;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+    }
+    
+    .dataframe thead tr th {
+        background: var(--bg-secondary) !important;
+        color: var(--text-primary) !important;
+        font-weight: 600;
+        padding: 12px 16px !important;
+        border: none !important;
+    }
+    
+    .dataframe tbody tr:hover {
+        background-color: rgba(37, 99, 235, 0.05) !important;
+    }
+    
+    /* Sidebar */
+    section[data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    }
+    
+    section[data-testid="stSidebar"] .stRadio > label {
+        color: white !important;
+        font-weight: 600;
+    }
+    
+    section[data-testid="stSidebar"] .stRadio > div {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        padding: 8px;
+    }
+    
+    section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {
+        color: rgba(255, 255, 255, 0.9);
+    }
+    
+    /* Alerts */
+    .stAlert {
+        border-radius: 8px;
+        border-left: 4px solid;
+        padding: 16px;
+        margin: 16px 0;
+    }
+    
+    /* Loading Spinner */
+    .stSpinner > div {
+        border-color: var(--primary-color) !important;
+    }
+    
+    /* Header */
+    .app-header {
+        background: white;
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 24px;
+        border-left: 4px solid var(--primary-color);
+    }
+    
+    /* Status Badges */
+    .status-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .status-success {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success-color);
+    }
+    
+    .status-warning {
+        background: rgba(245, 158, 11, 0.1);
+        color: var(--warning-color);
+    }
+    
+    .status-danger {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--danger-color);
+    }
+    
+    /* Tabs */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 8px;
+        background-color: var(--bg-secondary);
+        padding: 8px;
+        border-radius: 12px;
+    }
+    
+    .stTabs [data-baseweb="tab"] {
+        border-radius: 8px;
+        padding: 12px 24px;
+        font-weight: 500;
+    }
+    
+    .stTabs [aria-selected="true"] {
+        background-color: white;
+        box-shadow: var(--shadow-sm);
+    }
+    
+    /* Hide Streamlit Branding */
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+    header {visibility: hidden;}
+    </style>
+""", unsafe_allow_html=True)
+
+
+# ===================================================
 # 1. API Helper with Token and Error Handling
+# ===================================================
 def api_call(endpoint, method='GET', data=None, files=None):
     token = st.session_state.get('token')
     headers = {}
@@ -57,22 +276,73 @@ def api_call(endpoint, method='GET', data=None, files=None):
         st.error(f"Unexpected error: {e}")
         return None
 
-# Initialize session state
+# ===================================================
+# COOKIE MANAGER 
+# ===================================================
+def get_cookie_manager():
+    if "cookie_manager" not in st.session_state:
+        st.session_state["cookie_manager"] = stx.CookieManager()
+    return st.session_state["cookie_manager"]
+
+# === INITIALIZE STATE VARIABLES ===
 if 'token' not in st.session_state:
     st.session_state['token'] = None
 if 'user_role' not in st.session_state:
     st.session_state['user_role'] = None
+if 'username' not in st.session_state:
+    st.session_state['username'] = None
 
+# ===================================================
+# COOKIE AUTO LOGIN CHECKER
+# ===================================================
+def check_saved_login():
+    """Checks for an existing token in browser cookies and restores session."""
+    cookie_manager = get_cookie_manager()
+    
+    # Wait for the cookie manager component to finish rendering/loading
+    if not cookie_manager:
+        return
+
+    # If the user isn't in session state but a cookie exists, restore them
+    if not st.session_state['token']:
+        saved_token = cookie_manager.get('bimtech_auth_token')
+        if saved_token:
+            # Verify token against backend to make sure it hasn't expired
+            try:
+                user_response = requests.get(
+                    f"{API_BASE_URL}/me",
+                    headers={'Authorization': f"Bearer {saved_token}"}
+                )
+                if user_response.status_code == 200:
+                    user_data = user_response.json()
+                    st.session_state['token'] = saved_token
+                    st.session_state['user_role'] = user_data['role']
+                    st.session_state['username'] = user_data['username']
+                    st.rerun()
+                else:
+                    # Stale or invalid cookie, clean it out
+                    cookie_manager.delete('bimtech_auth_token')
+            except Exception:
+                pass # Backend unreachable, fallback gracefully to login screen
+
+# ===================================================
 # 2. Authentication UI
+# ===================================================
 def login_screen():
     st.title("BIMTECH Inventory Management System Login")
+    cookie_manager = get_cookie_manager()
 
     with st.form("login_form"):
-        username = st.text_input("Username", value="username")
-        password = st.text_input("Password", type="password", value="password")
-        submitted = st.form_submit_button("Login")
+        username = st.text_input("Username", value="")
+        password = st.text_input("Password", type="password", value="")
+        remember_me = st.checkbox("Keep me logged in (Uses cookies)", value=True)
+        submitted = st.form_submit_button("Login", type="primary")
         
         if submitted:
+            if not username or not password:
+                st.error("Please fill in both fields.")
+                return
+
             login_data = {
                 'username': username,
                 'password': password,
@@ -88,65 +358,73 @@ def login_screen():
                 
                 if response.status_code == 200:
                     token_data = response.json()
-                    st.session_state['token'] = token_data['access_token']
+                    access_token = token_data['access_token']
                     
-                    # Fetch user role
+                    # Fetch profile info
                     user_response = requests.get(
                         f"{API_BASE_URL}/me",
-                        headers={'Authorization': f"Bearer {st.session_state['token']}"}
+                        headers={'Authorization': f"Bearer {access_token}"}
                     )
                     
                     if user_response.status_code == 200:
                         user_data = user_response.json()
+                        
+                        # Commit to runtime state
+                        st.session_state['token'] = access_token
                         st.session_state['user_role'] = user_data['role']
+                        st.session_state['username'] = user_data['username']
+                        
+                        # Commit to persistent browser cookie if checked
+                        if remember_me:
+                            # Expires in 7 days
+                            cookie_manager.set(
+                                'bimtech_auth_token', 
+                                access_token, 
+                                max_age=int(timedelta(days=7).total_seconds())
+                            )
+                        
                         st.success("Login successful!")
-                        user_data = api_call("/me")
-                        st.session_state['user_role'] = user_data['role']
-                        st.session_state['username'] = user_data['username']  # Add this line
                         st.rerun()
                     else:
-                        st.error("Failed to fetch user details")
+                        st.error("Failed to fetch user permissions configuration.")
                 else:
-                    error_detail = response.json().get("detail", "Login failed")
+                    error_detail = response.json().get("detail", "Credentials invalid")
                     st.error(f"Login failed: {error_detail}")
                 
             except Exception as e:
                 st.error(f"Connection error: {e}")
 
+# ===================================================
+#   LOGOUT FUNCTIONALITY
+# ===================================================
 def logout():
+    cookie_manager = get_cookie_manager()
+    
+    # 1. Safely clear cookie from browser storage ONLY if it exists
+    try:
+        # Check if cookie exists in the manager's current dict to prevent KeyErrors
+        if cookie_manager.get('bimtech_auth_token') is not None:
+            cookie_manager.delete('bimtech_auth_token')
+    except Exception:
+        # Fallback catch-all to guarantee a crash here never blocks a user logout
+        pass
+    
+    # 2. Reset app internal runtime state variables
     st.session_state['token'] = None
     st.session_state['user_role'] = None
+    st.session_state['username'] = None
+    
+    # 3. Clean out cached table data scopes so old data doesn't leak
+    if "users_dataframe" in st.session_state:
+        del st.session_state["users_dataframe"]
+    if "items_dataframe" in st.session_state:
+        del st.session_state["items_dataframe"]
+        
     st.rerun()
 
-# 3. Main Dashboard UI
-def debug_connection():
-    st.header("🔧 Debug Connection")
-    
-    # Test basic connection
-    try:
-        response = requests.get(f"{API_BASE_URL}/")
-        st.success(f"✅ Backend is reachable: {response.status_code}")
-        st.json(response.json())
-    except Exception as e:
-        st.error(f"❌ Cannot reach backend: {e}")
-        return
-    
-    # Test items endpoint without auth
-    try:
-        response = requests.get(f"{API_BASE_URL}/items")
-        st.write(f"Items endpoint (no auth): {response.status_code}")
-        if response.status_code != 200:
-            st.json(response.json())
-    except Exception as e:
-        st.error(f"Items endpoint error: {e}")
-    
-    # Check if user is logged in
-    st.write(f"Token in session: {'Yes' if st.session_state.get('token') else 'No'}")
-    st.write(f"User role: {st.session_state.get('user_role')}")
-
-# Add this temporarily to your dashboard function
-    
-    # ... rest of your existing dashboard code ...
+# ===================================================
+#   DASHBOARD
+# ===================================================
 def dashboard():
     # Logo Header
     try:
@@ -199,17 +477,19 @@ def dashboard():
     elif page == "Admin Tools":
         admin_tools()
 
-
+# ===================================================
+#   NAVIGATE TO THE INVENTORY
+# ===================================================
 def inventory_overview():
     st.header("Inventory Overview")
     
     # Fetch Data with better error handling
-    st.write("📡 Loading inventory data...")
+    st.write(" Loading inventory data...")
     items = api_call("/items")
     
     if items is None:
         st.error("""
-        ❌ Failed to load inventory data. Possible reasons:
+        Failed to load inventory data. Possible reasons:
         - Backend server is not running
         - Authentication token expired
         - Network connection issue
@@ -265,13 +545,13 @@ def inventory_overview():
     
     # ---- PDF DOWNLOAD SECTION ----
     st.markdown("---")
-    st.subheader("📊 Generate PDF Reports")
+    st.subheader("Generate PDF Reports")
     
     col1, col2 = st.columns(2)
     
     with col1:
         st.write("**Quick Reports**")
-        if st.button("📄 Download Full Inventory PDF", type="primary"):
+        if st.button("Download Full Inventory PDF", type="primary"):
             with st.spinner("Generating PDF report..."):
                 download_pdf_report()
         
@@ -284,10 +564,13 @@ def inventory_overview():
         item_ids = [item['item_id'] for item in items]
         selected_item = st.selectbox("Select Item", [""] + item_ids)
         
-        if st.button("📋 Generate Item Report") and selected_item:
+        if st.button("Generate Item Report") and selected_item:
             with st.spinner(f"Generating report for {selected_item}..."):
                 download_pdf_report(item_id=selected_item)
 
+# ===================================================
+#   ADDITION OF NEW STOCK
+# ===================================================
 def add_or_receive_stock():
     st.header("Add New Item or Receive Stock")
     st.info("If the Item ID exists, the quantity will be added. If new, the item will be created.")
@@ -316,8 +599,13 @@ def add_or_receive_stock():
             result = api_call("/items", method="POST", data=payload)
             if result:
                 st.success(f"Item {item_id} saved/stock received successfully!")
+                if "items_dataaframe" in st.session_state:
+                    del st.session_state["items_dataframe"]
                 st.rerun()
 
+# ===================================================
+#   ALERT LOW STOCK
+# ===================================================
 def issue_stock():
     st.header("Issue Stock (Stock Out)")
     
@@ -351,6 +639,9 @@ def issue_stock():
                 st.success(f"Successfully issued {quantity} units of {item_id}.")
                 st.rerun()
 
+# ===================================================
+#   GENERATE NEW STOCK
+# ===================================================
 def delivery_note_section():
     st.header("📄 Delivery Note Generator")
     
@@ -392,9 +683,9 @@ def delivery_note_section():
         # Simple info
         st.subheader("Delivery Information")
         if selected_branch:
-            st.info(f"📍 Generating delivery note for: **{selected_branch}**")
+            st.info(f"Generating delivery note for: **{selected_branch}**")
         else:
-            st.info("📍 Generating delivery note for all branches")
+            st.info("Generating delivery note for all branches")
         
         st.info("""
         **The PDF will include:**
@@ -437,7 +728,7 @@ def delivery_note_section():
                 pdf_content = response.content
                 
                 # Create download button
-                st.success("✅ Delivery note generated successfully!")
+                st.success("Delivery note generated successfully!")
                 
                 st.download_button(
                     label="📥 Download Delivery Note PDF",
@@ -471,6 +762,9 @@ def delivery_note_section():
         except Exception as e:
             st.error(f"Error generating delivery note: {str(e)}")
 
+# ===================================================
+#   VIEW TRANSACTION HISTORY
+# ===================================================
 def transaction_history():
     st.header("Recent Transactions")
     
@@ -557,6 +851,9 @@ def download_pdf_report(item_id=None, low_stock_only=False, include_transactions
     except Exception as e:
         st.error(f"❌ Unexpected error: {e}")
 
+# ===================================================
+#   ADMINISTRATORS TOOLS
+# ===================================================
 def admin_tools():
     st.header("🔧 Admin Tools")
     
@@ -574,9 +871,9 @@ def admin_tools():
 def user_management():
     st.subheader("User Management")
     
-    # Add new user
+    # 1. ADD NEW USER SECTION
     st.write("### Add New User")
-    with st.form("add_user_form"):
+    with st.form("add_user_form", clear_on_submit=True):
         col1, col2, col3 = st.columns([2, 1, 1])
         with col1:
             new_username = st.text_input("Username")
@@ -585,7 +882,7 @@ def user_management():
         with col3:
             new_role = st.selectbox("Role", ["user", "admin"])
         
-        if st.form_submit_button("Add User"):
+        if st.form_submit_button("Add User", type="primary"):
             if new_username and new_password:
                 payload = {
                     "username": new_username,
@@ -595,96 +892,226 @@ def user_management():
                 result = api_call("/users", method="POST", data=payload)
                 if result:
                     st.success(f"User {new_username} created successfully!")
+                    # Clear local cache to force a fresh fetch
+                    if "users_dataframe" in st.session_state:
+                        del st.session_state["users_dataframe"]
                     st.rerun()
             else:
                 st.error("Username and password are required")
     
     st.markdown("---")
     
-    # List and manage existing users
-    st.write("### Existing Users")
-    users = api_call("/users")
+    # 2. BATCH DATA MANAGEMENT GRID
+    st.write("### Existing Users Management Grid")
+    st.info("💡 You can update multiple roles or check 'Delete User' columns simultaneously. Click save or commit below.")
+
+    # Fetch users from the backend API if not already cached in state
+    if "users_dataframe" not in st.session_state:
+        raw_users = api_call("/users")
+        if raw_users:
+            # Build the tracking DataFrame with a default interactive checkbox column
+            df_users = pd.DataFrame(raw_users)
+            df_users["Delete User"] = False
+            # Ensure proper UI order
+            if "username" in df_users.columns and "role" in df_users.columns:
+                st.session_state["users_dataframe"] = df_users[["username", "role", "Delete User"]]
+            else:
+                st.session_state["users_dataframe"] = pd.DataFrame(columns=["username", "role", "Delete User"])
+        else:
+            st.session_state["users_dataframe"] = pd.DataFrame(columns=["username", "role", "Delete User"])
+
+    working_df = st.session_state["users_dataframe"]
+
+    if working_df.empty:
+        st.info("No existing users found.")
+        return
+
+    # Render the consolidated grid
+    edited_df = st.data_editor(
+        working_df,
+        use_container_width=True,
+        hide_index=True,
+        column_config={
+            "username": st.column_config.TextColumn(
+                "Username", 
+                help="Unique identity key (Read Only)", 
+                disabled=True
+            ),
+            "role": st.column_config.SelectboxColumn(
+                "System Access Role",
+                help="Select access privileges tier",
+                options=["user", "admin"],
+                required=True
+            ),
+            "Delete User": st.column_config.CheckboxColumn(
+                "Delete User?",
+                help="Check to mark this user account for permanent removal",
+                default=False
+            )
+        },
+        key="user_management_grid"
+    )
+
+    # 3. SINGLE-ACTION CONTROL BAR
+    current_username = st.session_state.get('username')
     
-    if users:
-        for user in users:
-            col1, col2, col3, col4 = st.columns([2, 1, 1, 1])
-            with col1:
-                st.write(f"**{user['username']}**")
-            with col2:
-                st.write(f"`{user['role']}`")
-            with col3:
-                if user['username'] != st.session_state.get('username'):
-                    # Role update
-                    if user['role'] == 'admin':
-                        if st.button("Make User", key=f"demote_{user['username']}"):
-                            result = api_call(f"/users/{user['username']}/role", method="PUT", data={"role": "user"})
-                            if result:
-                                st.success(result.get("detail", "Role updated"))
-                                st.rerun()
-                    else:
-                        if st.button("Make Admin", key=f"promote_{user['username']}"):
-                            result = api_call(f"/users/{user['username']}/role", method="PUT", data={"role": "admin"})
-                            if result:
-                                st.success(result.get("detail", "Role updated"))
-                                st.rerun()
-            with col4:
-                if user['username'] != st.session_state.get('username'):
-                    if st.button("🗑️ Delete", key=f"delete_{user['username']}"):
-                        result = api_call(f"/users/{user['username']}", method="DELETE")
-                        if result:
-                            st.success(result.get("detail", "User deleted"))
-                            st.rerun()
-    else:
-        st.info("No users found")
+    # Determine what records have adjustments compared against our session source 
+    has_changes = not edited_df.equals(working_df)
+    
+    col_save, col_del, col_reset = st.columns([1, 1, 2])
+    
+    with col_save:
+        if st.button("💾 Save Role Changes", use_container_width=True, disabled=not has_changes, type="primary"):
+            # Isolate rows where roles changed, ignoring self-modifications
+            updates_applied = 0
+            for idx, row in edited_df.iterrows():
+                original_row = working_df.iloc[idx]
+                if row["role"] != original_row["role"]:
+                    if row["username"] == current_username:
+                        st.warning("⚠️ Skipping role self-modification to prevent accidental lockout.")
+                        continue
+                    
+                    # Target API modification route
+                    result = api_call(f"/users/{row['username']}/role", method="PUT", data={"role": row["role"]})
+                    if result:
+                        updates_applied += 1
+            
+            if updates_applied > 0:
+                st.success(f"Successfully updated access tiers for {updates_applied} users!")
+            # Flush state cache to refresh against the database
+            del st.session_state["users_dataframe"]
+            st.rerun()
+
+    with col_del:
+        # Check if any deletion flags are set
+        items_to_delete = edited_df[edited_df["Delete User"] == True]["username"].tolist()
+        
+        # Prevent self-deletion
+        if current_username in items_to_delete:
+            st.error("You cannot mark your own account for deletion.")
+            items_to_delete.remove(current_username)
+            
+        delete_btn_label = f"Delete Selected ({len(items_to_delete)})" if items_to_delete else "🗑️ Delete Selected"
+        
+        if st.button(delete_btn_label, use_container_width=True, disabled=len(items_to_delete) == 0, type="secondary"):
+            deletions_applied = 0
+            for target_user in items_to_delete:
+                result = api_call(f"/users/{target_user}", method="DELETE")
+                if result:
+                    deletions_applied += 1
+            
+            if deletions_applied > 0:
+                st.success(f"Permanently purged {deletions_applied} user accounts from system database.")
+            del st.session_state["users_dataframe"]
+            st.rerun()
+
+    with col_reset:
+        if st.button("Reset Discarded Edits", use_container_width=False, disabled=not has_changes):
+            del st.session_state["users_dataframe"]
+            st.rerun()
 
 def delete_items():
-    st.subheader("Delete Items")
-    st.warning("⚠️ Items can only be deleted if they have no transactions.")
+    st.subheader("Delete Items & Inventory Control")
+    st.warning("Items can only be safely deleted if they have no attached transaction history.")
     
-    # Fetch all items
-    items = api_call("/items")
-    
-    if items:
-        st.write("### Current Inventory Items")
-        
-        for item in items:
-            col1, col2, col3, col4, col5 = st.columns([3, 2, 2, 1, 1])
-            with col1:
-                st.write(f"**{item['item_name']}**")
-                st.write(f"ID: `{item['item_id']}`")
-            with col2:
-                st.write(f"Stock: **{item['quantity_in_stock']}**")
-            with col3:
-                st.write(f"Min: {item['min_stock']}")
-            with col4:
-                # Check if item has transactions
-                transactions = api_call(f"/transactions/{item['item_id']}")
-                has_transactions = transactions and len(transactions) > 0
-                
-                if has_transactions:
-                    st.error(f"Has {len(transactions)} transactions")
-                else:
-                    st.success("No transactions")
-            with col5:
-                if not has_transactions:
-                    if st.button("Delete", key=f"del_{item['item_id']}", type="secondary"):
-                        result = api_call(f"/items/{item['item_id']}", method="DELETE")
-                        if result:
-                            st.success(f"Item {item['item_id']} deleted successfully!")
-                            st.rerun()
-                else:
-                    if st.button("View Transactions", key=f"view_{item['item_id']}"):
-                        st.session_state[f"show_txns_{item['item_id']}"] = True
+    # 1. BATCH DATA BUFFER FETCHING
+    if "items_dataframe" not in st.session_state:
+        items = api_call("/items")
+        if items:
+            df_items = pd.DataFrame(items)
             
-            # Show transactions for this item if requested
-            if st.session_state.get(f"show_txns_{item['item_id']}"):
-                show_item_transactions(item['item_id'])
+            # Pre-calculate transaction statuses for every item to avoid row-by-row API calls during render
+            has_txns_list = []
+            txn_counts = []
+            
+            for item_id in df_items['item_id']:
+                transactions = api_call(f"/transactions/{item_id}")
+                count = len(transactions) if transactions else 0
+                txn_counts.append(count)
+                has_txns_list.append(count > 0)
+                
+            df_items["Txn Count"] = txn_counts
+            df_items["Has Txns"] = has_txns_list
+            df_items["Flag For Deletion"] = False
+            
+            st.session_state["items_dataframe"] = df_items[[
+                "item_id", "item_name", "quantity_in_stock", "min_stock", "Txn Count", "Has Txns", "Flag For Deletion"
+            ]]
+        else:
+            st.session_state["items_dataframe"] = pd.DataFrame()
+
+    working_df = st.session_state["items_dataframe"]
+
+    if working_df.empty:
+        st.info("No inventory items found in the database.")
+        return
+
+    # 2. CONSOLIDATED INVENTORY EDIT EDITOR GRID
+    edited_df = st.data_editor(
+        working_df,
+        use_container_width=True,
+        hide_index=True,
+        column_config={
+            "item_id": st.column_config.TextColumn("Item ID", disabled=True),
+            "item_name": st.column_config.TextColumn("Item Name", disabled=True),
+            "quantity_in_stock": st.column_config.NumberColumn("Stock Qty", disabled=True),
+            "min_stock": st.column_config.NumberColumn("Min Alert Threshold", disabled=True),
+            "Txn Count": st.column_config.NumberColumn("Active Transactions", disabled=True),
+            "Has Txns": st.column_config.CheckboxColumn("Protected (Has History)", disabled=True),
+            "Flag For Deletion": st.column_config.CheckboxColumn(
+                "Delete?",
+                help="Mark item for absolute removal from system (Only selectable if Active Transactions is 0)"
+            )
+        },
+        key="items_management_grid"
+    )
+
+    # 3. SINGLE-ACTION CONTROL RUNTIME
+    has_changes = not edited_df.equals(working_df)
+    
+    col_del, col_reset = st.columns([1, 3])
+    
+    with col_del:
+        # Extract items marked for deletion
+        marked_rows = edited_df[edited_df["Flag For Deletion"] == True]
         
-        st.markdown("---")
+        # Enforce business logic directly inside the UI check state
+        invalid_deletions = marked_rows[marked_rows["Has Txns"] == True]
+        valid_deletions = marked_rows[marked_rows["Has Txns"] == False]["item_id"].tolist()
         
-        # Transaction Management Section
-        st.write("### Transaction Management")
-        manage_transactions()
+        btn_label = f"Purge Selected ({len(valid_deletions)})" if valid_deletions else "🗑️ Purge Selected"
+        
+        # Display blocking errors if user attempts a locked action
+        if not invalid_deletions.empty:
+            st.error(f"Cannot delete item(s): {', '.join(invalid_deletions['item_id'])}. Clear their transactions first!")
+            execute_disabled = True
+        else:
+            execute_disabled = len(valid_deletions) == 0
+
+        if st.button(btn_label, use_container_width=True, disabled=execute_disabled, type="secondary"):
+            deletions_applied = 0
+            for item_to_purge in valid_deletions:
+                result = api_call(f"/items/{item_to_purge}", method="DELETE")
+                if result:
+                    deletions_applied += 1
+            
+            if deletions_applied > 0:
+                st.success(f"Successfully purged {deletions_applied} catalog item descriptions.")
+                
+            # Flush cache states to enforce fresh read pulls on next refresh
+            if "items_dataframe" in st.session_state:
+                del st.session_state["items_dataframe"]
+            st.rerun()
+
+    with col_reset:
+        if st.button("Reset Changes", disabled=not has_changes):
+            if "items_dataframe" in st.session_state:
+                del st.session_state["items_dataframe"]
+            st.rerun()
+            
+    st.markdown("---")
+    st.write("### Transaction Management & Auditing")
+    manage_transactions()
 
 def show_item_transactions(item_id):
     """Show transactions for a specific item with delete options"""
@@ -704,7 +1131,7 @@ def show_item_transactions(item_id):
             with col4:
                 st.write(f"By: {txn.get('created_by', 'Unknown')}")
             with col5:
-                if st.button("🗑️", key=f"del_txn_{txn['id']}"):
+                if st.button("", key=f"del_txn_{txn['id']}"):
                     result = api_call(f"/transactions/{txn['id']}", method="DELETE")
                     if result:
                         st.success("Transaction deleted!")
@@ -766,9 +1193,9 @@ def system_info():
         try:
             response = requests.get(f"{API_BASE_URL}/")
             if response.status_code == 200:
-                st.success("✅ Online")
+                st.success("Online")
             else:
-                st.error("�️ Offline")
+                st.error("Offline")
         except:
             st.error("❌ Unreachable")
     
@@ -790,16 +1217,24 @@ def system_info():
     col1, col2 = st.columns(2)
     
     with col1:
-        if st.button("🔄 Refresh All Data"):
+        if st.button("Refresh All Data"):
             st.rerun()
     
     with col2:
-        if st.button("📊 Generate System Report"):
+        if st.button("Generate System Report"):
             download_pdf_report()
 
 def main():
-    st.set_page_config(page_title="BIMTECH Inventory Management System", layout="wide")
-    
+    st.set_page_config(
+                       page_title="BIMTECH Inventory Management System", 
+                       layout="wide")
+
+    # === LOAD CUSTOM CSS ===
+    bimtech_custom_css()
+
+    # === CHECK SAVED LOGIN ===
+    check_saved_login()
+
     if st.session_state['token'] is None:
         login_screen()
     else:

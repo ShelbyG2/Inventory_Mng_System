@@ -1,0 +1,81 @@
+2026-05-22 22:16:08,030 - __main__ - INFO - Session restored for user: None
+2026-05-22 22:16:15,880 - __main__ - INFO - User None logged out
+2026-05-22 22:16:15,881 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-22 22:16:25,509 - __main__ - INFO - Session restored for user: None
+2026-05-22 22:16:30,098 - __main__ - INFO - User None logged out
+2026-05-22 22:16:30,101 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-22 22:16:36,141 - __main__ - INFO - Session restored for user: None
+2026-05-22 22:16:46,901 - __main__ - INFO - User None logged out
+2026-05-22 22:16:46,902 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-22 22:18:12,081 - __main__ - INFO - Session restored for user: None
+2026-05-22 22:18:14,538 - __main__ - INFO - User None logged out
+2026-05-22 22:18:14,539 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-22 22:18:22,098 - __main__ - INFO - Session restored for user: None
+2026-05-22 22:52:11,412 - __main__ - INFO - Session restored for user: None
+2026-05-22 22:52:25,853 - __main__ - INFO - Session restored for user: None
+2026-05-22 22:52:40,737 - __main__ - INFO - Session restored for user: None
+2026-05-22 23:05:10,329 - __main__ - INFO - Session restored for user: None
+2026-05-22 23:05:19,821 - __main__ - INFO - User None logged out
+2026-05-22 23:05:19,824 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-22 23:05:22,824 - __main__ - INFO - Session restored for user: None
+2026-05-23 06:45:19,158 - __main__ - INFO - User None logged out
+2026-05-23 06:45:19,165 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-23 06:45:22,209 - __main__ - INFO - Session restored for user: None
+2026-05-23 06:58:07,422 - __main__ - INFO - Session restored for user: None
+2026-05-23 06:58:10,686 - __main__ - INFO - Session restored for user: None
+2026-05-23 06:58:12,197 - __main__ - INFO - User None logged out
+2026-05-23 06:58:12,198 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-23 06:58:15,046 - __main__ - INFO - Session restored for user: None
+2026-05-23 06:58:25,603 - __main__ - INFO - Session restored for user: None
+2026-05-23 06:58:32,031 - __main__ - INFO - Session restored for user: None
+2026-05-23 06:58:35,392 - __main__ - INFO - User None logged out
+2026-05-23 06:58:35,394 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-23 06:58:40,694 - __main__ - INFO - Session restored for user: None
+2026-05-23 06:58:43,473 - __main__ - INFO - User None logged out
+2026-05-23 06:58:43,474 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-23 06:58:51,061 - __main__ - INFO - Session restored for user: None
+2026-05-23 06:58:53,292 - __main__ - INFO - User None logged out
+2026-05-23 06:58:53,293 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-23 06:59:36,059 - __main__ - INFO - Session restored for user: None
+2026-05-23 06:59:40,550 - __main__ - INFO - User None logged out
+2026-05-23 06:59:40,551 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-23 06:59:44,973 - __main__ - INFO - Session restored for user: None
+2026-05-23 07:06:22,805 - __main__ - INFO - Session restored for user: None
+2026-05-23 07:06:25,181 - __main__ - INFO - User None logged out
+2026-05-23 07:06:25,183 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-23 07:06:28,365 - __main__ - INFO - Session restored for user: None
+2026-05-23 07:06:48,164 - __main__ - INFO - Session restored for user: None
+2026-05-23 07:06:51,283 - __main__ - WARNING - Error clearing cookies: 'bimtech_auth_token'
+2026-05-23 07:06:56,567 - __main__ - INFO - User None logged out
+2026-05-23 07:06:56,569 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-23 07:07:01,285 - __main__ - INFO - Session restored for user: None
+2026-05-23 07:07:06,255 - __main__ - INFO - Session restored for user: None
+2026-05-23 07:07:42,237 - __main__ - INFO - User None logged out
+2026-05-23 07:07:42,240 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-23 07:07:44,448 - __main__ - INFO - Session restored for user: None
+2026-05-23 07:07:47,183 - __main__ - INFO - User None logged out
+2026-05-23 07:07:47,184 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-23 07:07:50,973 - __main__ - INFO - Session restored for user: None
+2026-05-23 07:08:32,575 - __main__ - INFO - User None logged out
+2026-05-23 07:08:32,578 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-23 07:08:35,181 - __main__ - INFO - Session restored for user: None
+2026-05-23 07:14:43,605 - __main__ - INFO - User None logged out
+2026-05-23 07:14:43,609 - __main__ - WARNING - Error clearing cookies: There are multiple elements with the same `key='delete'`. To fix this, please make sure that the `key` argument is unique for each element you create.
+2026-05-23 07:18:31,181 - __main__ - INFO - Authentication attempt triggered. Pre-clearing loose frames.
+2026-05-23 07:18:31,182 - __main__ - WARNING - Error clearing cookies: 'bimtech_auth_token'
+2026-05-23 07:19:04,191 - __main__ - INFO - Authentication attempt triggered. Pre-clearing loose frames.
+2026-05-23 07:19:04,193 - __main__ - WARNING - Error clearing cookies: 'bimtech_auth_token'
+2026-05-23 07:19:19,550 - __main__ - INFO - Authentication attempt triggered. Pre-clearing loose frames.
+2026-05-23 07:19:19,557 - __main__ - INFO - Resource not found: /login
+2026-05-23 07:19:19,560 - __main__ - WARNING - Error clearing cookies: 'bimtech_auth_token'
+2026-05-23 07:19:19,560 - __main__ - WARNING - Failed login attempt for user: BimtechAdmin
+2026-05-23 07:20:06,877 - __main__ - INFO - Authentication attempt triggered. Pre-clearing loose frames.
+2026-05-23 07:20:06,884 - __main__ - WARNING - Client error: 422 - [{'type': 'missing', 'loc': ['body', 'username'], 'msg': 'Field required', 'input': None}, {'type': 'missing', 'loc': ['body', 'password'], 'msg': 'Field required', 'input': None}]
+2026-05-23 07:20:06,886 - __main__ - WARNING - Error clearing cookies: 'bimtech_auth_token'
+2026-05-23 07:20:06,887 - __main__ - WARNING - Failed login attempt for user: BimtechAdmin
+2026-05-23 07:20:16,864 - __main__ - INFO - Authentication attempt triggered. Pre-clearing loose frames.
+2026-05-23 07:20:16,865 - __main__ - WARNING - Error clearing cookies: 'bimtech_auth_token'
+2026-05-23 07:20:54,210 - __main__ - INFO - Authentication attempt triggered. Pre-clearing loose frames.
+2026-05-23 07:20:54,215 - __main__ - WARNING - Client error: 422 - [{'type': 'missing', 'loc': ['body', 'username'], 'msg': 'Field required', 'input': None}, {'type': 'missing', 'loc': ['body', 'password'], 'msg': 'Field required', 'input': None}]
+2026-05-23 07:20:54,220 - __main__ - WARNING - Error clearing cookies: 'bimtech_auth_token'
+2026-05-23 07:20:54,221 - __main__ - WARNING - Failed login attempt for user: BimtechAdmin
