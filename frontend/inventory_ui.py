@@ -204,7 +204,6 @@ def bimtech_custom_css():
     /* Tabs */
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
-        background-color: var(--bg-secondary);
         padding: 8px;
         border-radius: 12px;
     }
@@ -329,70 +328,77 @@ def check_saved_login():
 # 2. Authentication UI
 # ===================================================
 def login_screen():
-    st.title("BIMTECH Inventory Management System Login")
     cookie_manager = get_cookie_manager()
 
-    with st.form("login_form"):
-        username = st.text_input("Username", value="")
-        password = st.text_input("Password", type="password", value="")
-        remember_me = st.checkbox("Keep me logged in (Uses cookies)", value=True)
-        submitted = st.form_submit_button("Login", type="primary")
-        
-        if submitted:
-            if not username or not password:
-                st.error("Please fill in both fields.")
-                return
+    left_space, center_form, right_space = st.columns([1,2,1])
+    
+    with center_form:
+        st.image("bimtech-logo.jpg", use_container_width=True)
+        st.markdown('<div style="margin-top: 4rem;"></div>', unsafe_allow_html=True)
+        st.title("BIMTECH Inventory Management System")
+        st.subheader("Sign In")
 
-            login_data = {
-                'username': username,
-                'password': password,
-                'grant_type': 'password'
-            }
+        with st.form("login_form"):
+            username = st.text_input("Username", value="")
+            password = st.text_input("Password", type="password", value="")
+            remember_me = st.checkbox("Keep me logged in (Uses cookies)", value=False)
+            submitted = st.form_submit_button("Login", type="primary")
+        
+            if submitted:
+                if not username or not password:
+                    st.error("Please fill in both fields.")
+                    return
+
+                login_data = {
+                    'username': username,
+                    'password': password,
+                    'grant_type': 'password'
+                }
             
-            try:
-                response = requests.post(
-                    f"{API_BASE_URL}/token",
-                    data=login_data,
-                    headers={'Content-Type': 'application/x-www-form-urlencoded'}
-                )
-                
-                if response.status_code == 200:
-                    token_data = response.json()
-                    access_token = token_data['access_token']
-                    
-                    # Fetch profile info
-                    user_response = requests.get(
-                        f"{API_BASE_URL}/me",
-                        headers={'Authorization': f"Bearer {access_token}"}
+                try:
+                    response = requests.post(
+                        f"{API_BASE_URL}/token",
+                        data=login_data,
+                        headers={'Content-Type': 'application/x-www-form-urlencoded'}
                     )
-                    
-                    if user_response.status_code == 200:
-                        user_data = user_response.json()
-                        
-                        # Commit to runtime state
-                        st.session_state['token'] = access_token
-                        st.session_state['user_role'] = user_data['role']
-                        st.session_state['username'] = user_data['username']
-                        
-                        # Commit to persistent browser cookie if checked
-                        if remember_me:
-                            # Expires in 7 days
-                            cookie_manager.set(
-                                'bimtech_auth_token', 
-                                access_token, 
-                                max_age=int(timedelta(days=7).total_seconds())
-                            )
-                        
-                        st.success("Login successful!")
-                        st.rerun()
-                    else:
-                        st.error("Failed to fetch user permissions configuration.")
-                else:
-                    error_detail = response.json().get("detail", "Credentials invalid")
-                    st.error(f"Login failed: {error_detail}")
                 
-            except Exception as e:
-                st.error(f"Connection error: {e}")
+                    if response.status_code == 200:
+                        token_data = response.json()
+                        access_token = token_data['access_token']
+                    
+                        # Fetch profile info
+                        user_response = requests.get(
+                            f"{API_BASE_URL}/me",
+                            headers={'Authorization': f"Bearer {access_token}"}
+                        )
+                    
+                        if user_response.status_code == 200:
+                            user_data = user_response.json()
+                        
+                            # Commit to runtime state
+                            st.session_state['token'] = access_token
+                            st.session_state['user_role'] = user_data['role']
+                            st.session_state['username'] = user_data['username']
+                        
+                            # Commit to persistent browser cookie if checked
+                            if remember_me:
+                                # Expires in 7 days
+                                cookie_manager.set(
+                                    'bimtech_auth_token', 
+                                    access_token, 
+                                    max_age=int(timedelta(days=7).total_seconds())
+                                )
+                        
+                            st.success("Login successful!")
+                            st.rerun()
+                        else:
+                            st.error("Failed to fetch user permissions configuration.")
+                    else:
+                        error_detail = response.json().get("detail", "Credentials invalid")
+                        st.error(f"Login failed: {error_detail}")
+                
+                except Exception as e:
+                    st.error(f"Connection error: {e}")
 
 # ===================================================
 #   LOGOUT FUNCTIONALITY
@@ -447,9 +453,6 @@ def dashboard():
     # User info
     st.sidebar.write(f"Logged in as: **{st.session_state.get('user_role', 'Unknown')}**")
 
-    if st.sidebar.button("Debug Connection"):
-        debug_connection()
-        return
 
     if st.sidebar.button("Logout"):
         logout()
@@ -844,20 +847,20 @@ def download_pdf_report(item_id=None, low_stock_only=False, include_transactions
                 error_detail = response.json().get("detail", str(response.status_code))
             except:
                 error_detail = str(response.status_code)
-            st.error(f"❌ Failed to generate PDF: {error_detail}")
+            st.error(f" Failed to generate PDF: {error_detail}")
         
     except requests.exceptions.ConnectionError:
-        st.error("❌ Cannot connect to backend server. Make sure it's running.")
+        st.error(" Cannot connect to backend server. Make sure it's running.")
     except Exception as e:
-        st.error(f"❌ Unexpected error: {e}")
+        st.error(f" Unexpected error: {e}")
 
 # ===================================================
 #   ADMINISTRATORS TOOLS
 # ===================================================
 def admin_tools():
-    st.header("🔧 Admin Tools")
+    st.header(" Admin Tools")
     
-    tab1, tab2, tab3 = st.tabs(["👥 User Management", "🗑️ Delete Items", "📊 System Info"])
+    tab1, tab2, tab3 = st.tabs(["User Management", " Delete Items", " System Info"])
     
     with tab1:
         user_management()
